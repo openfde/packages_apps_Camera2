@@ -2679,6 +2679,7 @@ public class CameraActivity extends QuickActivity
 
     private void closeModule(CameraModule module) {
         module.pause();
+        module.destroy();
         mCameraAppUI.clearModuleUI();
     }
 
