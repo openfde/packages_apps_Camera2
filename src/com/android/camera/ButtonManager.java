@@ -1041,7 +1041,7 @@ public class ButtonManager implements SettingsManager.OnSettingChangedListener {
                 try {
                     Class<?> systemProperties = Class.forName("android.os.SystemProperties");
                     Method set = systemProperties.getMethod("set", String.class, String.class);
-                    set.invoke(null, "persist.fde.mirror", state == 0 ? "false" : "true");
+                    set.invoke(null, "persist.vendor.camera.mirror", state == 0 ? "false" : "true");
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -1050,7 +1050,7 @@ public class ButtonManager implements SettingsManager.OnSettingChangedListener {
                 }
             }
         });
-        int index = SystemProperties.getBoolean("persist.fde.mirror", false) ? 1 : 0;//default to false base d3000m
+        int index = SystemProperties.getBoolean("persist.vendor.camera.mirror", false) ? 1 : 0;//default to false base d3000m
         button.setState(index >= 0 ? index : 0, true);
     }
 }
